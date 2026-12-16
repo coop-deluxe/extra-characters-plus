@@ -14,10 +14,6 @@ function act_spin_pound(m)
 
     m.particleFlags = m.particleFlags | PARTICLE_DUST
 
-    if (m.controller.buttonDown & Z_TRIG) == 0 then
-        set_mario_action(m, ACT_TWIRLING, 5)
-    end
-
     local stepResult = perform_air_step(m, 0)
     if stepResult == AIR_STEP_LANDED then
         if should_get_stuck_in_ground(m) ~= 0 then
